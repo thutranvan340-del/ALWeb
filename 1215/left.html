@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>Future Control System</title>
+    <style>
+        /* CSS 樣式設定 */
+        body {
+            background-color: #050814;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .main {
+            text-align: center;
+        }
+
+        .left {
+            width: 320px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #8b9bb4;
+            margin-bottom: 25px;
+        }
+
+        .footer-title {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #8b9bb4;
+            margin-top: 25px;
+        }
+
+        .menu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #10162f;
+            border: 1px solid #1e294b;
+            border-radius: 14px;
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            border-color: #00ffff;
+        }
+
+        /* Khi được chọn (Active) sẽ phát sáng霓虹 */
+        .menu-item.active {
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .menu-item .number {
+            color: #00ffff;
+            font-weight: bold;
+            font-size: 16px;
+            width: 30px;
+            text-align: left;
+        }
+
+        .menu-item .text {
+            flex-grow: 1;
+            text-align: left;
+            font-size: 16px;
+            color: #ffffff;
+            padding-left: 10px;
+        }
+
+        .menu-item .arrow {
+            color: #00ffff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <!-- ===== TRAN THANH HANG 選單 ===== -->
+        <div class="left">
+            <div class="subtitle">THANH HANG I Love Maomi </div>
+            
+            <!-- 垂直功能選單容器 -->
+            <div class="menu-container">
+
+           <a href="https://r11213009.lovable.app" target="rf" class="menu-item">🏠 首頁 </a>
+
+                <div class="menu-item" style="--clr: #00ffff;" data-url="http://120.124.130.6/c">
+                    <span class="number">01</span>
+                    <span class="text">🏠 老師課表</span>
+                    <span class="arrow">&gt;</span>
+                </div>
+
+                <div class="menu-item" style="--clr: #00ffff;" data-url="https://rayrayfamily.lovable.app/">
+                    <span class="number">02</span>
+                    <span class="text">👤 WEPSITE</span>
+                    <span class="arrow">&gt;</span>
+                </div>
+
+                  <div class="menu-item" style="--clr: #00ff00;" data-url="1208">
+                    <span class="number">03</span>
+                    <span class="text">👤 小超市</span>
+                    <span class="arrow">&gt;</span>
+                </div>
+                
+
+                
+                <div class="menu-item" style="--clr: #00ffff;" data-url="https://github.com">
+                    <span class="number">04</span>
+                    <span class="text">📋 訂單管理</span>
+                    <span class="arrow">&gt;</span>
+                </div>
+
+                <div class="menu-item active" style="--clr: #00ffff;" data-url="https://wikipedia.org">
+                    <span class="number">05</span>
+                    <span class="text">⭐ 中心</span>
+                    <span class="arrow">&gt;</span>
+                </div>
+
+                 <div class="menu-item active" style="--clr: #00ffff;" data-url="https://acesse.one/yu98jro">
+                    <span class="number">06</span>
+                    <span class="text">⭐ HANY OR AL</span>
+                    <span class="arrow">&gt;</span>
+                </div>
+                   
+                   
+            </div>
+            
+            <div class="footer-title">SELECT YOUR DESTINATION</div>
+        </div>
+    </div>
+    
+    <script>
+        // 獲取所有選單項目
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        // 為每個項目綁定點擊事件
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // 移除其他項目的 active 狀態，並為當前點擊項加上 active
+                menuItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+
+                // 獲取綁定在 data-url 屬性中的網址
+                const targetUrl = this.getAttribute('data-url');
+
+                // 延遲 300 毫秒跳轉
+                setTimeout(() => {
+                    if (targetUrl) {
+                        const index = Array.from(menuItems).indexOf(this);
+                        if (index < 5) {
+                            window.open(targetUrl, 'rf');
+                        } else {
+                            window.open(targetUrl, '_blank');
+                        }
+                    }
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
